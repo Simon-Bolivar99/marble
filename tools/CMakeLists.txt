@@ -33,5 +33,5 @@ endif()
 if(PROTOBUF_FOUND AND ZLIB_FOUND)
   # add_subdirectory(osm-addresses)
   # osm-sisyphus does not depend on zlib and protobuf, but osm-addresses
-  add_subdirectory(osm-sisyphus)
+  # add_subdirectory(osm-sisyphus)
 endif()
