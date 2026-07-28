@@ -3,7 +3,7 @@ PROJECT( KmlPlugin)
 INCLUDE_DIRECTORIES(
  ${CMAKE_CURRENT_SOURCE_DIR}
  ${CMAKE_CURRENT_BINARY_DIR}
- ${CMAKE_SOURCE_DIR}/src/lib/marble/geodata/handlers/kml
+ ${marble_SOURCE_DIR}/src/lib/marble/geodata/handlers/kml
 )
 
 set(kml_SRCS KmlParser.cpp KmlPlugin.cpp KmlRunner.cpp KmlParser.h KmlPlugin.h KmlRunner.h)

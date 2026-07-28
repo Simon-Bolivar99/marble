@@ -683,8 +683,25 @@ if(NOT ANDROID)
 )
 endif()
 
-target_include_directories(marblewidget
-    INTERFACE "$<INSTALL_INTERFACE:${INCLUDE_INSTALL_DIR}>"
+target_include_directories( marblewidget
+    PUBLIC
+        $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}>
+        $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/geodata>
+        $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/geodata/data>
+        $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/geodata/graphicsitem>
+        $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/geodata/scene>
+        $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/geodata/handlers>
+        $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/geodata/handlers/kml>
+        $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/geodata/handlers/dgml>
+        $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/geodata/parser>
+        $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/graphicsview>
+        $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/layers>
+        $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/routing>
+        $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/projections>
+        $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/osm>
+        $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/cloudsync>
+
+        $<INSTALL_INTERFACE:${INCLUDE_INSTALL_DIR}>
 )
 
 # choose the correct target install library path

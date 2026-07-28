@@ -1,10 +1,11 @@
 PROJECT( AnnotatePlugin)
 
+
 INCLUDE_DIRECTORIES(
  ${CMAKE_CURRENT_SOURCE_DIR}
  ${CMAKE_CURRENT_BINARY_DIR}
- ${CMAKE_SOURCE_DIR}/src/lib/marble/geodata/handlers/kml
- ${CMAKE_SOURCE_DIR}/src/lib/marble/layers
+${marble_SOURCE_DIR}/src/lib/marble/geodata/handlers/kml
+${marble_SOURCE_DIR}/src/lib/marble/layers
 )
 
 set(annotate_UI
@@ -53,3 +54,19 @@ set(annotate_SRCS
 qt_wrap_ui(annotate_SRCS ${annotate_UI})
 
 marble_add_plugin( AnnotatePlugin ${annotate_SRCS})
+
+get_property(
+    dirs
+    DIRECTORY
+    PROPERTY INCLUDE_DIRECTORIES
+)
+
+message( STATUS "" )
+message( STATUS "===== Annotate include dirs =====" )
+
+foreach( dir IN LISTS dirs )
+    message( STATUS "${dir}" )
+endforeach()
+
+message( STATUS "=================================" )
+message( STATUS "" )
